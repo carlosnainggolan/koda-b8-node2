@@ -1,10 +1,25 @@
-const moment = require("moment");
 const readline = require("node:readline");
 const { stdin: input, stdout: output } = require("node:process");
 
 const rl = readline.createInterface({ input, output });
 
-rl.question("Tanggal ", (day) => {
-  let a = moment(day, "DD-MM-YYYY", true).format("DD/MM/YYYY");
-  console.log("hasil: ", a);
+rl.question("Masukkan Tanggal (DD-MM-YYYY): ", (date) => {
+  if (date.indexOf("-") === -1) {
+    console.log("Format tanggal salah, pastikan menggunakan format DD-MM-YYYY");
+    return;
+  } else {
+    let newDate = date.split("-").reverse().join("-");
+    let day = new Date(newDate).getDate();
+    let month = new Date(newDate).getMonth() + 1;
+    let year = new Date(newDate).getFullYear();
+    if (day < 10) {
+      day = `0${day}`;
+    }
+    if (month < 10) {
+      month = `0${month}`;
+    }
+    let format = `${day}/${month}/${year}`;
+    console.log(`Konversi tanggal (DD/MM/YYYY): ${format}`);
+  }
+  rl.close();
 });
