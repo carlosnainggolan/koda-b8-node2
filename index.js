@@ -1,9 +1,8 @@
 const readline = require("node:readline");
 const { stdin: input, stdout: output } = require("node:process");
-
 const rl = readline.createInterface({ input, output });
 
-rl.question("Masukkan Tanggal (DD-MM-YYYY): ", (date) => {
+function convertDate(date) {
   if (date.indexOf("-") === -1) {
     console.log("Format tanggal salah, pastikan menggunakan format DD-MM-YYYY");
     return;
@@ -21,5 +20,9 @@ rl.question("Masukkan Tanggal (DD-MM-YYYY): ", (date) => {
     let format = `${day}/${month}/${year}`;
     console.log(`Konversi tanggal (DD/MM/YYYY): ${format}`);
   }
+}
+
+rl.question("Masukkan Tanggal (DD-MM-YYYY): ", (date) => {
+  convertDate(date);
   rl.close();
 });
