@@ -21,6 +21,7 @@ function convertDate(date) {
     console.log(`Konversi tanggal (DD/MM/YYYY): ${format}`);
   }
 }
+module.exports = convertDate;
 
 rl.question("Masukkan Tanggal (DD-MM-YYYY): ", (date) => {
   convertDate(date);
