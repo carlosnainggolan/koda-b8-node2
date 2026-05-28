@@ -17,6 +17,7 @@ let year = "";
 /**
  * Fungsi untuk mengkonversi tanggal dari format DD-MM-YYYY ke DD/MM/YYYY
  * @param {string} date - Tanggal dalam format DD-MM-YYYY
+ * @returns {void}
  * Jika format tanggal salah, fungsi akan menampilkan pesan error
  * Jika format tanggal benar, fungsi akan mengubah format tanggal dan menampilkannya
  */
@@ -39,6 +40,7 @@ function convertDate(date) {
     let format = `${day}/${month}/${year}`;
     console.log(`Konversi tanggal (DD/MM/YYYY): ${format}`);
   }
+  return;
 }
 module.exports = convertDate;
 
