@@ -2,15 +2,32 @@ const readline = require("node:readline");
 const { stdin: input, stdout: output } = require("node:process");
 const rl = readline.createInterface({ input, output });
 
+/**
+ * Inisialisasi variabel untuk menyimpan tanggal baru, hari, bulan, dan tahun
+ * newDate: variabel untuk menyimpan tanggal yang sudah diubah formatnya
+ * day: variabel untuk menyimpan hari
+ * month: variabel untuk menyimpan bulan
+ * year: variabel untuk menyimpan tahun
+ */
+let newDate = "";
+let day = "";
+let month = "";
+let year = "";
+
+/**
+ * Fungsi untuk mengkonversi tanggal dari format DD-MM-YYYY ke DD/MM/YYYY
+ * @param {string} date - Tanggal dalam format DD-MM-YYYY
+ */
+
 function convertDate(date) {
   if (date.indexOf("-") === -1) {
     console.log("Format tanggal salah, pastikan menggunakan format DD-MM-YYYY");
     return;
   } else {
-    let newDate = date.split("-").reverse().join("-");
-    let day = new Date(newDate).getDate();
-    let month = new Date(newDate).getMonth() + 1;
-    let year = new Date(newDate).getFullYear();
+    newDate = date.split("-").reverse().join("-");
+    day = new Date(newDate).getDate();
+    month = new Date(newDate).getMonth() + 1;
+    year = new Date(newDate).getFullYear();
     if (day < 10) {
       day = `0${day}`;
     }
